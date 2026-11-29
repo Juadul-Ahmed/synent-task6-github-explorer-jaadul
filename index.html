@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GitHub Explorer - Explore GitHub profiles and repositories.">
+    <title>GitHub Explorer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <a href="#" class="logo">
+                <span class="logo-icon">G</span>
+                <span>GitHub Explorer</span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <p class="nav-label">MENU</p>
+
+                <a href="#home" class="nav-item active">
+                    <span>⌂</span> Overview
+                </a>
+
+                <a href="#repositories" class="nav-item">
+                    <span>▤</span> Repositories
+                </a>
+
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-item">
+                    <span>↗</span> GitHub
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Powered by GitHub API</p>
+                <span>Built with HTML, CSS & JavaScript</span>
+            </div>
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="home">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">DEVELOPER TOOLS</p>
+                    <h1>GitHub Explorer</h1>
+                    <p class="topbar-subtitle">Explore developers and their open-source projects.</p>
+                </div>
+
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="github-button">
+                    Visit GitHub ↗
+                </a>
+            </header>
+
+
+            <!-- SEARCH -->
+            <section class="search-section">
+                <div class="search-heading">
+                    <div>
+                        <h2>Find a developer</h2>
+                        <p>Search any public GitHub username.</p>
+                    </div>
+                </div>
+
+                <form id="search-form" class="search-form">
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="text"
+                        id="username-input"
+                        placeholder="Enter GitHub username (e.g. torvalds)"
+                        autocomplete="off"
+                        aria-label="GitHub username"
+                        required
+                    >
+
+                    <button type="submit" id="search-btn">Search Profile</button>
+                </form>
+
+                <div
+                    id="status-message"
+                    class="status-message hidden"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+            </section>
+
+
+            <!-- PROFILE -->
+            <section id="profile-section" class="profile-section hidden">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DEVELOPER PROFILE</p>
+                        <h2>Profile Overview</h2>
+                    </div>
+
+                    <span class="live-indicator">
+                        <span></span> Live Data
+                    </span>
+                </div>
+
+                <div class="profile-card">
+
+                    <div class="profile-main">
+                        <img
+                            id="profile-avatar"
+                            class="profile-avatar"
+                            src="https://placehold.co/150x150"
+                            alt="GitHub user avatar"
+                        >
+
+                        <div class="profile-identity">
+                            <h2 id="profile-name">Developer Name</h2>
+                            <a
+                                id="profile-username"
+                                class="profile-username"
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >@username</a>
+
+                            <p id="profile-bio">Developer bio</p>
+                        </div>
+
+                        <a
+                            id="profile-github-link"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="profile-link"
+                        >
+                            View Profile ↗
+                        </a>
+                    </div>
+
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">⌖</span>
+                            <div>
+                                <small>Location</small>
+                                <p id="profile-location">Not specified</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-icon">▣</span>
+                            <div>
+                                <small>Company</small>
+                                <p id="profile-company">Not specified</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-icon">↗</span>
+                            <div>
+                                <small>Website</small>
+                                <a id="profile-blog" href="#" target="_blank" rel="noopener noreferrer">
+                                    No website available
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span class="stat-icon">▤</span>
+                        <p>Public Repositories</p>
+                        <h3 id="repos-count">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">♙</span>
+                        <p>Followers</p>
+                        <h3 id="followers-count">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">♧</span>
+                        <p>Following</p>
+                        <h3 id="following-count">0</h3>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REPOSITORIES -->
+            <section id="repositories" class="repositories-section hidden">
+
+                <div class="repositories-header">
+                    <div>
+                        <p class="eyebrow">OPEN SOURCE</p>
+                        <h2>Repositories</h2>
+                        <p class="repository-subtitle">
+                            <span id="repository-total">0</span> repositories displayed
+                        </p>
+                    </div>
+
+                    <div class="repository-controls">
+
+                        <div class="control-group">
+                            <label for="language-filter">Language</label>
+                            <select id="language-filter">
+                                <option value="all">All Languages</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="repository-sort">Sort by</label>
+                            <select id="repository-sort">
+                                <option value="updated">Recently Updated</option>
+                                <option value="stars">Most Stars</option>
+                                <option value="name">Name (A-Z)</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="repositories-list" class="repositories-list"></div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <p>GitHub Explorer · Synent Technologies Internship</p>
+                <p>Data provided by the GitHub REST API.</p>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
